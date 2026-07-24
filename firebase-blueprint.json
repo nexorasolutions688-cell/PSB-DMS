@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "PredefinedOffice": {
+      "title": "PredefinedOffice",
+      "description": "Predefined official government offices for document dispatch and origin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the office." },
+        "nameEn": { "type": "string", "description": "English name of the office." },
+        "nameSi": { "type": "string", "description": "Sinhala name of the office." },
+        "code": { "type": "string", "description": "Unique office abbreviation code." }
+      },
+      "required": ["id", "nameEn", "code"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Document classification categories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique category identifier." },
+        "nameEn": { "type": "string", "description": "English name of the category." },
+        "nameSi": { "type": "string", "description": "Sinhala name of the category." }
+      },
+      "required": ["id", "nameEn"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Registered DMS Intranet User with RBAC role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique Firebase Auth UID." },
+        "username": { "type": "string", "description": "Unique alphanumeric username." },
+        "email": { "type": "string", "description": "Official government email." },
+        "fullName": { "type": "string", "description": "User's full name." },
+        "role": { "type": "string", "enum": ["SUPER ADMIN", "OPERATIONS ADMIN", "DUTY OFFICER", "INTELLIGENCE VIEWER"] },
+        "isActive": { "type": "boolean", "description": "Clearance active status." },
+        "department": { "type": "string", "description": "Assigned division or department." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "username", "email", "role", "isActive"]
+    },
+    "RolePermission": {
+      "title": "RolePermission",
+      "description": "Role-Based Access Control matrix permissions.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["SUPER ADMIN", "OPERATIONS ADMIN", "DUTY OFFICER", "INTELLIGENCE VIEWER"] },
+        "canCreate": { "type": "boolean" },
+        "canEdit": { "type": "boolean" },
+        "canDelete": { "type": "boolean" },
+        "canExport": { "type": "boolean" },
+        "canViewConfidential": { "type": "boolean" }
+      },
+      "required": ["role", "canCreate", "canEdit", "canDelete", "canExport", "canViewConfidential"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global DMS application configurations.",
+      "type": "object",
+      "properties": {
+        "sessionTimeoutMinutes": { "type": "integer" },
+        "sessionTimeout": { "type": "integer" },
+        "systemLanguage": { "type": "string", "enum": ["en", "si"] },
+        "enableRealTimeSync": { "type": "boolean" },
+        "firebaseEnabled": { "type": "boolean" },
+        "firebaseConfigText": { "type": "string" }
+      },
+      "required": ["sessionTimeoutMinutes", "systemLanguage", "firebaseEnabled"]
+    },
+    "Letter": {
+      "title": "Letter",
+      "description": "Official document or registry dispatch entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique serial formatted SB-XX-YYYY-ZZZZ" },
+        "letterType": { "type": "string", "enum": ["Inward", "Outward"] },
+        "referenceNo": { "type": "string" },
+        "date": { "type": "string" },
+        "receivedDate": { "type": "string" },
+        "senderOfficeId": { "type": "string" },
+        "recipientOfficeId": { "type": "string" },
+        "subject": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "summary": { "type": "string" },
+        "confidentialLevel": { "type": "string", "enum": ["Normal", "Confidential", "Strictly Confidential", "Top Secret"] },
+        "priority": { "type": "string", "enum": ["Normal", "Immediate", "Priority", "Most Immediate"] },
+        "currentStatus": { "type": "string", "enum": ["Pending", "Processing", "Completed", "Archived"] },
+        "attachments": { "type": "array" },
+        "assignedToUserId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdDate": { "type": "string" },
+        "lastModifiedBy": { "type": "string" },
+        "lastModifiedDate": { "type": "string" }
+      },
+      "required": ["id", "letterType", "subject", "categoryId", "confidentialLevel", "priority", "currentStatus"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Unmodifiable system logging trail document for compliance audit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "ipAddress": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userId", "username", "action", "details"]
+    }
+  },
+  "firestore": {
+    "offices": {
+      "schema": "PredefinedOffice",
+      "description": "Collection of predefined government offices."
+    },
+    "categories": {
+      "schema": "Category",
+      "description": "Collection of document registry categories."
+    },
+    "users": {
+      "schema": "User",
+      "description": "Collection of registered DMS Intranet users."
+    },
+    "permissions": {
+      "schema": "RolePermission",
+      "description": "Collection of role based capability permissions."
+    },
+    "settings": {
+      "schema": "AppSettings",
+      "description": "Global settings document collection."
+    },
+    "letters": {
+      "schema": "Letter",
+      "description": "Core inward/outward letter documents."
+    },
+    "audit_logs": {
+      "schema": "AuditLog",
+      "description": "Strict compliance logs trail of user actions."
+    }
+  }
+}
